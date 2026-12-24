@@ -1,0 +1,42 @@
+# Локальный запуск в Docker: MySQL 8 + PHP 8.3 Apache.
+#   docker compose up -d
+#   docker compose exec app php tools/install-cli.php
+#   http://localhost:8080
+services:
+  app:
+    image: php:8.3-apache
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      APP_DB_DRIVER: mysql
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: cabinet
+      DB_USER: cabinet
+      DB_PASSWORD: cabinet
+      APP_DEMO_MODE: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: cabinet
+      MYSQL_USER: cabinet
+      MYSQL_PASSWORD: cabinet
+    ports:
+      - "3307:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 25
+
+volumes:
+  dbdata:

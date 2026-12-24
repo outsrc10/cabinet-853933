@@ -1,0 +1,11 @@
+# Локальная конфигурация с паролями БД
+app/config.local.php
+
+# Данные локального запуска (SQLite, оверлей состояний)
+var/*
+!var/.gitkeep
+
+# Служебное
+.DS_Store
+Thumbs.db
+*.log

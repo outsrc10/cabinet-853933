@@ -1,0 +1,38 @@
+# ---------------------------------------------------------------------------
+# Настройки для Apache (типичный shared-хостинг).
+# На nginx эти правила не применяются — см. раздел «Публикация» в README.
+# ---------------------------------------------------------------------------
+
+Options -Indexes
+
+DirectoryIndex index.php index.html
+
+# Кодировка по умолчанию
+AddDefaultCharset UTF-8
+
+# Служебные каталоги и файлы не должны быть доступны из браузера
+RedirectMatch 404 ^/(app|sql|tools|var)/
+RedirectMatch 404 ^/data/(?!invoice-demo\.pdf$)
+RedirectMatch 404 \.(sql|md|json|example\.php)$
+
+<FilesMatch "^(config\.local\.php|composer\.(json|lock)|\.gitignore)$">
+    Require all denied
+</FilesMatch>
+
+# Кэширование статики
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/svg+xml "access plus 7 days"
+</IfModule>
+
+# Безопасность
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# Коды ошибок ведут на главную страницу
+ErrorDocument 404 /index.php

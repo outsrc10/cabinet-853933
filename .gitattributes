@@ -1,0 +1,31 @@
+# Соглашение о переводах строк.
+#
+# Проект — PHP-приложение, которое выкладывается на Linux-хостинг, поэтому в репозитории
+# все текстовые файлы хранятся с LF независимо от ОС разработчика (Windows тоже).
+# Без этого файла Git на Windows с core.autocrlf=true показывает предупреждения
+# «LF will be replaced by CRLF» и коммитит файлы с разными переводами строк.
+#
+# Если файлы уже закоммичены с CRLF: git add --renormalize . && git commit -m "normalize eol"
+
+* text=auto eol=lf
+
+# Код и конфиги — всегда LF
+*.php       text eol=lf
+*.css       text eol=lf
+*.js        text eol=lf
+*.json      text eol=lf
+*.sql       text eol=lf
+*.md        text eol=lf
+*.yml       text eol=lf
+*.yml.example text eol=lf
+.htaccess   text eol=lf
+.gitignore  text eol=lf
+.gitattributes text eol=lf
+
+# Бинарные файлы — не трогать
+*.pdf       binary
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.ico       binary
